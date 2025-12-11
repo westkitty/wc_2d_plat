@@ -1,0 +1,132 @@
+/* West Cat Goes East — Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#game-container {
+  position: relative;
+  border: 4px solid #4a4a6a;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(100, 100, 200, 0.3);
+}
+
+#gameCanvas {
+  display: block;
+  /* Fixed display size: 3× scale from 320×180 virtual resolution */
+  width: 960px;
+  height: 540px;
+  /* SNES-style pixel rendering - no smoothing */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#gameCanvas.high-contrast {
+  filter: contrast(1.4) saturate(1.2);
+}
+
+/* Touch Controls (mobile only) */
+#touch-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: none;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.touch-only {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .touch-only {
+    display: flex !important;
+  }
+}
+
+.touch-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  color: white;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn:active {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0.95);
+}
+
+#touch-left, #touch-right {
+  position: absolute;
+  bottom: 20px;
+}
+
+#touch-left {
+  left: 20px;
+}
+
+#touch-right {
+  left: 100px;
+}
+
+#touch-jump {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+#touch-phone {
+  position: absolute;
+  bottom: 20px;
+  right: 100px;
+}
+
+/* Full-screen overlay styles */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.overlay h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.overlay p {
+  font-size: 18px;
+  opacity: 0.8;
+}

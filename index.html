@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>West Cat Goes East</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- SNES-style virtual resolution: 320×180, scaled 3× to 960×540 via CSS -->
+        <canvas id="gameCanvas" width="320" height="180"></canvas>
+        <!-- Touch controls overlay (mobile) -->
+        <div id="touch-controls" class="touch-only">
+            <div id="touch-left" class="touch-btn">◀</div>
+            <div id="touch-right" class="touch-btn">▶</div>
+            <div id="touch-jump" class="touch-btn">▲</div>
+            <div id="touch-phone" class="touch-btn">📱</div>
+        </div>
+    </div>
+
+    <!-- Load game modules -->
+    <script type="module" src="src/Game.js"></script>
+</body>
+
+</html>
